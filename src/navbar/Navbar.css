@@ -1,0 +1,174 @@
+/* Main Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 88px;
+  padding: 0 5%;
+  background-color: #050505;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  position: relative;
+  z-index: 100;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.navbar-logo {
+  width: 150px;
+  height: 70px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover .navbar-logo {
+  transform: scale(1.04);
+}
+
+/* Announcement */
+.announcement {
+  color: #aaa;
+  font-size: 18px;
+  font-weight: 400;
+  text-align: center;
+  letter-spacing: 0.3px;
+  flex: 1;
+  margin: 0 35px;
+}
+
+.announcement span {
+  color: #d4af37;
+}
+
+/* Navigation */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+  flex-shrink: 0;
+}
+
+.navbar-links a {
+  position: relative;
+  color: #f5f5f5;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+/* Gold Hover Underline */
+.navbar-links a:not(.cart-link)::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #d4af37;
+  transition: width 0.3s ease;
+}
+
+.navbar-links a:not(.cart-link):hover::after,
+.navbar-links a:not(.cart-link).active::after {
+  width: 100%;
+}
+
+/* Active and Hover Links */
+.navbar-links a:hover,
+.navbar-links a.active {
+  color: #d4af37;
+}
+
+/* Cart */
+.cart-link {
+  font-size: 21px !important;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.cart-link:hover {
+  transform: translateY(-2px);
+  color: #d4af37;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .announcement {
+    font-size: 14px;
+    margin: 0 15px;
+  }
+
+  .navbar-links {
+    gap: 25px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .navbar {
+    height: 75px;
+    padding: 0 20px;
+  }
+
+  .navbar-logo {
+    width: 120px;
+    height: 60px;
+  }
+
+  .announcement {
+    display: none;
+  }
+
+  .navbar-links {
+    gap: 22px;
+  }
+
+  .navbar-links a {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar {
+    padding: 0 12px;
+  }
+
+  .navbar-logo {
+    width: 105px;
+  }
+
+  .navbar-links {
+    gap: 15px;
+  }
+}
+
+.cart-link span {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+
+  background-color: red;
+  color: white;
+
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0;
+  line-height: 1;
+}

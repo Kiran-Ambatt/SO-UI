@@ -1,0 +1,35 @@
+.footer {
+  background-color: #080808;
+  color: #ccc;
+  padding: 12px 20px;
+  margin-top: 60px;
+  border-radius: 0 0 12px 12px;
+}
+
+.footer-bottom {
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.footer-social a {
+  color: #d4af37;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  transition: 0.3s;
+}
+
+.footer-social a:hover {
+  color: #fff;
+  transform: scale(1.15);
+}

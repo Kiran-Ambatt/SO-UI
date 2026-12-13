@@ -1,29 +1,35 @@
-import { useEffect, useState } from "react";
-import axios from "axios";
 import "./App.css";
-
+import { Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import Products from "./pages/Products";
+import Navbar from "./navbar/Navbar";
+import Footer from "./footer/Footer";
+import Chatbot from "./chatbot/Chatbot";
+import Cart from "./pages/Cart";
+import useCart from "./pages/hooks/useCart";
 function App() {
-  const [products, setProducts] = useState([]);
-
-  useEffect(() => {
-    getProducts();
-  }, []);
-
-  const getProducts = async () => {
-    const response = await axios.get("http://localhost:5095/api/Products");
-    setProducts(response.data);
-  };
-
+  const { cart, handleAddToCart, handleRemoveFromCart } = useCart();
   return (
     <>
-      <h1>Products</h1>
-      {products.map((product) => (
-        <div key={product.id}>
-          <h2>Item: {product.name}</h2>
-          <h2>Rs. {product.price}</h2>
-          <h2>Netwt. {product.quantity}GM</h2>
-        </div>
-      ))}
+      <Navbar cartCount={cart.length} />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route
+          path="/products"
+          element={<Products handleAddToCart={handleAddToCart} />}
+        />
+        <Route
+          path="/cart"
+          element={
+            <Cart
+              cartItems={cart}
+              handleRemoveFromCart={handleRemoveFromCart}
+            />
+          }
+        />
+      </Routes>
+      <Chatbot />
+      <Footer />
     </>
   );
 }
